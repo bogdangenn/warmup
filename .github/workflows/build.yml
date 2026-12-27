@@ -13,14 +13,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+
       - name: Install Gradle
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
           unzip -q gradle-8.7-bin.zip
           echo "$PWD/gradle-8.7/bin" >> $GITHUB_PATH
+
       - name: Build
         run: gradle assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: warmup-apk
